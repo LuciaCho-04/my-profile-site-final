@@ -1,0 +1,56 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem; /* 고정된 상단 메뉴 높이만큼 띄움 */
+}
+
+body {
+  word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: #93c5fd;
+  background-color: #172554;
+}
+
+/* 스크롤하면 나타나는 효과 (JavaScript가 켜져 있을 때만) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
